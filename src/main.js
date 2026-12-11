@@ -5,7 +5,7 @@ const app = document.querySelector("#app");
 app.innerHTML = `
   <div style="max-width:600px;margin:40px auto;font-family:sans-serif;text-align:center;padding:16px;">
     <h2>Background Remover</h2>
-    <input type="file" id="fileInput" accept="image/*" />
+    <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" />
     <p id="status"></p>
     <div id="output" style="margin-top:20px;"></div>
   </div>
@@ -23,7 +23,7 @@ fileInput.addEventListener("change", async (e) => {
   outputEl.innerHTML = "";
 
   try {
-    const blob = await removeBackground(file);
+    const blob = await removeBackground(file, { debug: true });
     const url = URL.createObjectURL(blob);
     statusEl.textContent = "Done!";
     outputEl.innerHTML = `
@@ -32,6 +32,8 @@ fileInput.addEventListener("change", async (e) => {
       <a href="${url}" download="no-bg.png">Download PNG</a>
     `;
   } catch (err) {
-    statusEl.textContent = "Error: " + (err?.message || err);
+    console.error("BG removal error:", err);
+    statusEl.textContent =
+      "Error: " + (err?.message || String(err)) + " | Type: " + file.type;
   }
 });
