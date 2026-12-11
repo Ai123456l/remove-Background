@@ -1,0 +1,19 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #111827;
+}
+
+input[type="file"] {
+  margin: 12px 0;
+}
+
+a {
+  display: inline-block;
+  padding: 10px 16px;
+  background: #111827;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+}
